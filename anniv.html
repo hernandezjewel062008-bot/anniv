@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>August 15</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=DM+Serif+Display&display=swap');
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Poppins,sans-serif;
+    background:#eee7ff;
+    color:#30283d;
+    overflow:hidden;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+    width:100vw;
+    height:100vh;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.page.active{
+    display:flex;
+    animation:pageIn .5s ease;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+    width:100%;
+    max-width:700px;
+    max-height:90vh;
+    overflow:auto;
+
+    background:#ffffff;
+
+    padding:45px 35px;
+
+    border-radius:24px;
+
+    border:1px solid #ddd2ef;
+
+    box-shadow:
+        0 20px 60px rgba(65,45,95,.15);
+
+    text-align:center;
+}
+
+.card::-webkit-scrollbar{
+    width:5px;
+}
+
+.card::-webkit-scrollbar-thumb{
+    background:#c7b7df;
+    border-radius:10px;
+}
+
+h1,
+h2{
+    font-family:"DM Serif Display",serif;
+    color:#4d3b69;
+}
+
+h1{
+    font-size:clamp(40px,8vw,65px);
+}
+
+h2{
+    font-size:clamp(30px,6vw,45px);
+}
+
+.label{
+    color:#8d6cc7;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:2px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#766b82;
+    line-height:1.7;
+    margin:15px auto 25px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button{
+    font-family:Poppins,sans-serif;
+}
+
+.next,
+.yes{
+    border:none;
+    background:#8d6cc7;
+    color:white;
+    padding:14px 30px;
+    border-radius:30px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.next:hover,
+.yes:hover{
+    background:#7453ad;
+    transform:translateY(-2px);
+}
+
+.next:active,
+.yes:active{
+    transform:scale(.97);
+}
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music{
+    position:fixed;
+    top:18px;
+    right:18px;
+
+    width:65px;
+    height:45px;
+
+    border:none;
+    border-radius:30px;
+
+    background:white;
+    color:#7655b0;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.12);
+
+    cursor:pointer;
+
+    z-index:1000;
+
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.5px;
+}
+
+.music.playing{
+    background:#8d6cc7;
+    color:white;
+}
+
+/* =========================
+   PHOTO
+========================= */
+
+.photo{
+    width:220px;
+    height:170px;
+
+    margin:25px auto;
+
+    padding:8px;
+
+    background:white;
+
+    border:1px solid #d8cce9;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+    transform:rotate(-2deg);
+
+    transition:.3s;
+}
+
+.photo:hover{
+    transform:rotate(2deg) scale(1.04);
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* =========================
+   PAGE 1
+========================= */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    margin-top:20px;
+}
+
+.no{
+    border:none;
+    background:#e5e0eb;
+    color:#665d6d;
+
+    padding:12px 25px;
+
+    border-radius:30px;
+
+    cursor:pointer;
+}
+
+#noText{
+    min-height:20px;
+    margin-top:15px;
+    color:#8d6cc7;
+    font-size:13px;
+}
+
+/* =========================
+   PLAN DETAILS
+========================= */
+
+.plan{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin:30px 0;
+}
+
+.plan-item{
+    background:#f6f2fb;
+    border:1px solid #ded3ee;
+
+    border-radius:16px;
+
+    padding:20px;
+
+    text-align:left;
+
+    transition:.25s;
+}
+
+.plan-item:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(80,55,110,.1);
+}
+
+.plan-item span{
+    display:block;
+
+    font-size:11px;
+
+    color:#9279b9;
+
+    text-transform:uppercase;
+
+    letter-spacing:1.5px;
+
+    margin-bottom:7px;
+}
+
+.plan-item strong{
+    font-size:16px;
+}
+
+.edit{
+    width:100%;
+
+    border:none;
+
+    background:transparent;
+
+    font-family:Poppins;
+
+    font-size:16px;
+
+    color:#30283d;
+
+    outline:none;
+}
+
+/* =========================
+   ACTIVITIES
+========================= */
+
+.activity{
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:18px;
+
+    margin:12px 0;
+
+    background:#f6f2fb;
+
+    border:1px solid #ded3ee;
+
+    border-radius:16px;
+
+    text-align:left;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.activity:hover{
+    transform:translateX(5px);
+}
+
+.activity.active{
+    background:#e8def8;
+    border-color:#8d6cc7;
+}
+
+.number{
+    width:34px;
+    height:34px;
+
+    border-radius:50%;
+
+    background:#8d6cc7;
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:12px;
+
+    flex-shrink:0;
+}
+
+.activity strong{
+    display:block;
+    color:#4d3b69;
+}
+
+.activity small{
+    color:#81768d;
+}
+
+/* =========================
+   TIME
+========================= */
+
+.time-box{
+    background:#f6f2fb;
+
+    border:1px dashed #bca9d8;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    margin:30px 0;
+}
+
+.time-input{
+    display:block;
+
+    margin:18px auto 0;
+
+    padding:12px 15px;
+
+    border:1px solid #d6c9e8;
+
+    border-radius:10px;
+
+    font-family:Poppins;
+
+    color:#30283d;
+
+    background:white;
+}
+
+/* =========================
+   CHECKLIST
+========================= */
+
+.checklist{
+    margin:25px 0;
+    text-align:left;
+}
+
+.check{
+    display:flex;
+
+    align-items:center;
+
+    gap:13px;
+
+    padding:15px;
+
+    border-bottom:1px solid #e5dff0;
+
+    transition:.2s;
+}
+
+.check:hover{
+    background:#f8f5fc;
+}
+
+.check input{
+    width:18px;
+    height:18px;
+
+    accent-color:#8d6cc7;
+
+    cursor:pointer;
+}
+
+.check label{
+    cursor:pointer;
+}
+
+.check.done label{
+    text-decoration:line-through;
+    color:#9b91a5;
+}
+
+/* =========================
+   SCRAPBOOK
+========================= */
+
+.scrapbook{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+
+    margin:25px 0;
+}
+
+.scrap-photo{
+    height:180px;
+
+    padding:8px;
+
+    background:white;
+
+    border:1px solid #ddd2ef;
+
+    box-shadow:0 8px 18px rgba(0,0,0,.12);
+
+    transition:.3s;
+}
+
+.scrap-photo:nth-child(1){
+    transform:rotate(-2deg);
+}
+
+.scrap-photo:nth-child(2){
+    transform:rotate(2deg);
+}
+
+.scrap-photo:hover{
+    transform:rotate(0) scale(1.03);
+}
+
+.scrap-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* =========================
+   FINAL
+========================= */
+
+.final-photo{
+    width:230px;
+    height:230px;
+
+    margin:25px auto;
+
+    padding:8px;
+
+    background:white;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+
+    transform:rotate(-2deg);
+
+    transition:.3s;
+}
+
+.final-photo:hover{
+    transform:rotate(2deg) scale(1.03);
+}
+
+.final-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:600px){
+
+    .card{
+        padding:35px 20px;
+        max-height:88vh;
+    }
+
+    .plan{
+        grid-template-columns:1fr;
+    }
+
+    .photo{
+        width:190px;
+        height:145px;
+    }
+
+    .scrapbook{
+        grid-template-columns:1fr;
+    }
+
+    .scrap-photo{
+        height:150px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     BACKGROUND MUSIC
+========================= -->
+
+<audio id="bgMusic" loop>
+    <source src="music.mp4" type="audio/mp4">
+</audio>
+
+
+<button
+    class="music"
+    id="musicButton"
+    onclick="toggleMusic()">
+    MUSIC
+</button>
+
+
+<!-- =========================
+     PAGE 1
+========================= -->
+
+<section class="page active" id="page1">
+
+    <div class="card">
+
+        <p class="label">
+            AUGUST 15
+        </p>
+
+        <h1>
+            Will you be my date?
+        </h1>
+
+        <p class="subtitle">
+            Let's plan the day.
+        </p>
+
+        <div class="photo">
+
+            <img src="pic1.jpg" alt="Our photo">
+
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="yes"
+                onclick="startDate()">
+                Yes
+            </button>
+
+            <button
+                class="no"
+                id="noButton"
+                onclick="runAway()">
+                No
+            </button>
+
+        </div>
+
+        <p id="noText"></p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 2
+========================= -->
+
+<section class="page" id="page2">
+
+    <div class="card">
+
+        <p class="label">
+            DATE DETAILS
+        </p>
+
+        <h2>
+            The Plan
+        </h2>
+
+        <div class="plan">
+
+            <div class="plan-item">
+
+                <span>When</span>
+
+                <strong>
+                    August 15
+                </strong>
+
+            </div>
+
+
+            <div class="plan-item">
+
+                <span>Dress Code</span>
+
+                <strong>
+                    Red
+                </strong>
+
+            </div>
+
+
+            <div class="plan-item">
+
+                <span>Where</span>
+
+                <strong>
+                    TriNoma
+                </strong>
+
+            </div>
+
+
+            <div class="plan-item">
+
+                <span>Budget</span>
+
+                <input
+                    class="edit"
+                    type="text"
+                    placeholder="Enter budget">
+
+            </div>
+
+        </div>
+
+        <button
+            class="next"
+            onclick="nextPage()">
+            Continue
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 3
+========================= -->
+
+<section class="page" id="page3">
+
+    <div class="card">
+
+        <p class="label">
+            ACTIVITIES
+        </p>
+
+        <h2>
+            Our Day
+        </h2>
+
+        <p class="subtitle">
+            Tap an activity when it's planned.
+        </p>
+
+
+        <div
+            class="activity"
+            onclick="selectActivity(this)">
+
+            <div class="number">
+                01
+            </div>
+
+            <div>
+
+                <strong>
+                    Watch Cine
+                </strong>
+
+                <small>
+                    Spider-Man: Brand New Day
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="activity"
+            onclick="selectActivity(this)">
+
+            <div class="number">
+                02
+            </div>
+
+            <div>
+
+                <strong>
+                    Picnic
+                </strong>
+
+                <small>
+                    Vertis North
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="activity"
+            onclick="selectActivity(this)">
+
+            <div class="number">
+                03
+            </div>
+
+            <div>
+
+                <strong>
+                    Ukay
+                </strong>
+
+                <small>
+                    Before going home
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <br>
+
+        <button
+            class="next"
+            onclick="nextPage()">
+            Continue
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 4
+========================= -->
+
+<section class="page" id="page4">
+
+    <div class="card">
+
+        <p class="label">
+            CINEMA
+        </p>
+
+        <h2>
+            Time
+        </h2>
+
+        <p class="subtitle">
+            Add the schedule once we have the cinema card.
+        </p>
+
+        <div class="time-box">
+
+            <strong>
+                Spider-Man: Brand New Day
+            </strong>
+
+            <input
+                class="time-input"
+                type="time"
+                id="movieTime">
+
+        </div>
+
+        <button
+            class="next"
+            onclick="nextPage()">
+            Continue
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 5
+========================= -->
+
+<section class="page" id="page5">
+
+    <div class="card">
+
+        <p class="label">
+            MUST BRING
+        </p>
+
+        <h2>
+            Checklist
+        </h2>
+
+        <div class="checklist">
+
+            <div class="check">
+
+                <input
+                    type="checkbox"
+                    id="essential"
+                    onchange="checkItem(this)">
+
+                <label for="essential">
+                    Essentials
+                </label>
+
+            </div>
+
+
+            <div class="check">
+
+                <input
+                    type="checkbox"
+                    id="powerbank"
+                    onchange="checkItem(this)">
+
+                <label for="powerbank">
+                    Powerbank
+                </label>
+
+            </div>
+
+
+            <div class="check">
+
+                <input
+                    type="checkbox"
+                    id="umbrella"
+                    onchange="checkItem(this)">
+
+                <label for="umbrella">
+                    Umbrella
+                </label>
+
+            </div>
+
+
+            <div class="check">
+
+                <input
+                    type="checkbox"
+                    id="makeup"
+                    onchange="checkItem(this)">
+
+                <label for="makeup">
+                    Makeup for retouch
+                </label>
+
+            </div>
+
+
+            <div class="check">
+
+                <input
+                    type="checkbox"
+                    id="mat"
+                    onchange="checkItem(this)">
+
+                <label for="mat">
+                    Picnic mat
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="next"
+            onclick="nextPage()">
+            Checklist Done
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 6
+========================= -->
+
+<section class="page" id="page6">
+
+    <div class="card">
+
+        <p class="label">
+            SCRAPBOOK
+        </p>
+
+        <h2>
+            The Day
+        </h2>
+
+        <div class="scrapbook">
+
+            <div class="scrap-photo">
+
+                <img src="pic2.jpg" alt="Memory photo 1">
+
+            </div>
+
+            <div class="scrap-photo">
+
+                <img src="pic3.jpg" alt="Memory photo 2">
+
+            </div>
+
+        </div>
+
+        <p class="subtitle">
+            TriNoma, Vertis North, and ukay before going home.
+        </p>
+
+        <button
+            class="next"
+            onclick="nextPage()">
+            Finish
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 7
+========================= -->
+
+<section class="page" id="page7">
+
+    <div class="card">
+
+        <p class="label">
+            AUGUST 15
+        </p>
+
+        <div class="final-photo">
+
+            <img src="pic4.jpg" alt="Final photo">
+
+        </div>
+
+        <h1>
+            Date Plan Complete
+        </h1>
+
+        <p class="subtitle">
+            The plan is ready.
+        </p>
+
+        <button
+            class="next"
+            onclick="restart()">
+            Start Again
+        </button>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* =========================
+   PAGE SYSTEM
+========================= */
+
+let currentPage = 1;
+
+const pages =
+    document.querySelectorAll(".page");
+
+
+function nextPage(){
+
+    if(currentPage < pages.length){
+
+        pages[currentPage - 1]
+            .classList.remove("active");
+
+        currentPage++;
+
+        pages[currentPage - 1]
+            .classList.add("active");
+
+    }
+
+}
+
+
+/* =========================
+   START DATE
+========================= */
+
+function startDate(){
+
+    const music =
+        document.getElementById("bgMusic");
+
+    music.play().then(() => {
+
+        musicPlaying = true;
+
+        musicButton.classList.add("playing");
+
+        musicButton.innerText = "PAUSE";
+
+    }).catch(() => {});
+
+    nextPage();
+
+}
+
+
+/* =========================
+   NO BUTTON
+========================= */
+
+function runAway(){
+
+    const button =
+        document.getElementById("noButton");
+
+    const text =
+        document.getElementById("noText");
+
+    text.innerText =
+        "Try again.";
+
+    button.style.position = "fixed";
+
+    const maxX =
+        window.innerWidth - button.offsetWidth - 20;
+
+    const maxY =
+        window.innerHeight - button.offsetHeight - 20;
+
+    button.style.left =
+        Math.max(10, Math.random() * maxX) + "px";
+
+    button.style.top =
+        Math.max(10, Math.random() * maxY) + "px";
+
+}
+
+
+/* =========================
+   ACTIVITY SELECT
+========================= */
+
+function selectActivity(activity){
+
+    activity.classList.toggle("active");
+
+}
+
+
+/* =========================
+   CHECKLIST
+========================= */
+
+function checkItem(input){
+
+    const parent =
+        input.closest(".check");
+
+    if(input.checked){
+
+        parent.classList.add("done");
+
+    }else{
+
+        parent.classList.remove("done");
+
+    }
+
+}
+
+
+/* =========================
+   MUSIC
+========================= */
+
+const music =
+    document.getElementById("bgMusic");
+
+const musicButton =
+    document.getElementById("musicButton");
+
+let musicPlaying = false;
+
+
+function toggleMusic(){
+
+    if(musicPlaying){
+
+        music.pause();
+
+        musicPlaying = false;
+
+        musicButton.classList.remove("playing");
+
+        musicButton.innerText =
+            "MUSIC";
+
+    }else{
+
+        music.play().then(() => {
+
+            musicPlaying = true;
+
+            musicButton.classList.add("playing");
+
+            musicButton.innerText =
+                "PAUSE";
+
+        }).catch(() => {});
+
+    }
+
+}
+
+
+/* =========================
+   RESTART
+========================= */
+
+function restart(){
+
+    pages.forEach(page =>
+        page.classList.remove("active")
+    );
+
+    currentPage = 1;
+
+    pages[0].classList.add("active");
+
+    const noButton =
+        document.getElementById("noButton");
+
+    noButton.style.position = "static";
+    noButton.style.left = "";
+    noButton.style.top = "";
+
+    document.getElementById("noText").innerText = "";
+
+}
+
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>August 15</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=DM+Serif+Display&display=swap');
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Poppins,sans-serif;
+    background:#eee7ff;
+    color:#30283d;
+    overflow:hidden;
+}
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+    width:100vw;
+    height:100vh;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.page.active{
+    display:flex;
+    animation:pageIn .5s ease;
+}
+
+@keyframes pageIn{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+    width:100%;
+    max-width:700px;
+    max-height:90vh;
+    overflow:auto;
+
+    background:#ffffff;
+
+    padding:45px 35px;
+
+    border-radius:24px;
+
+    border:1px solid #ddd2ef;
+
+    box-shadow:
+        0 20px 60px rgba(65,45,95,.15);
+
+    text-align:center;
+}
+
+.card::-webkit-scrollbar{
+    width:5px;
+}
+
+.card::-webkit-scrollbar-thumb{
+    background:#c7b7df;
+    border-radius:10px;
+}
+
+h1,
+h2{
+    font-family:"DM Serif Display",serif;
+    color:#4d3b69;
+}
+
+h1{
+    font-size:clamp(40px,8vw,65px);
+}
+
+h2{
+    font-size:clamp(30px,6vw,45px);
+}
+
+.label{
+    color:#8d6cc7;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:2px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#766b82;
+    line-height:1.7;
+    margin:15px auto 25px;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button{
+    font-family:Poppins,sans-serif;
+}
+
+.next,
+.yes{
+    border:none;
+    background:#8d6cc7;
+    color:white;
+    padding:14px 30px;
+    border-radius:30px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.next:hover,
+.yes:hover{
+    background:#7453ad;
+    transform:translateY(-2px);
+}
+
+.next:active,
+.yes:active{
+    transform:scale(.97);
+}
+
+/* =========================
+   MUSIC BUTTON
+========================= */
+
+.music{
+    position:fixed;
+    top:18px;
+    right:18px;
+
+    width:65px;
+    height:45px;
+
+    border:none;
+    border-radius:30px;
+
+    background:white;
+    color:#7655b0;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.12);
+
+    cursor:pointer;
+
+    z-index:1000;
+
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.5px;
+}
+
+.music.playing{
+    background:#8d6cc7;
+    color:white;
+}
+
+/* =========================
+   PHOTO
+========================= */
+
+.photo{
+    width:220px;
+    height:170px;
+
+    margin:25px auto;
+
+    padding:8px;
+
+    background:white;
+
+    border:1px solid #d8cce9;
+
+    box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+    transform:rotate(-2deg);
+
+    transition:.3s;
+}
+
+.photo:hover{
+    transform:rotate(2deg) scale(1.04);
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* =========================
+   PAGE 1
+========================= */
+
+.buttons{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    margin-top:20px;
+}
+
+.no{
+    border:none;
+    background:#e5e0eb;
+    color:#665d6d;
+
+    padding:12px 25px;
+
+    border-radius:30px;
+
+    cursor:pointer;
+}
+
+#noText{
+    min-height:20px;
+    margin-top:15px;
+    color:#8d6cc7;
+    font-size:13px;
+}
+
+/* =========================
+   PLAN DETAILS
+========================= */
+
+.plan{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin:30px 0;
+}
+
+.plan-item{
+    background:#f6f2fb;
+    border:1px solid #ded3ee;
+
+    border-radius:16px;
+
+    padding:20px;
+
+    text-align:left;
+
+    transition:.25s;
+}
+
+.plan-item:hover{
+    transform:translateY(-3px);
+    box-shadow:0 8px 20px rgba(80,55,110,.1);
+}
+
+.plan-item span{
+    display:block;
+
+    font-size:11px;
+
+    color:#9279b9;
+
+    text-transform:uppercase;
+
+    letter-spacing:1.5px;
+
+    margin-bottom:7px;
+}
+
+.plan-item strong{
+    font-size:16px;
+}
+
+.edit{
+    width:100%;
+
+    border:none;
+
+    background:transparent;
+
+    font-family:Poppins;
+
+    font-size:16px;
+
+    color:#30283d;
+
+    outline:none;
+}
+
+/* =========================
+   ACTIVITIES
+========================= */
+
+.activity{
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+    padding:18px;
+
+    margin:12px 0;
+
+    background:#f6f2fb;
+
+    border:1px solid #ded3ee;
+
+    border-radius:16px;
+
+    text-align:left;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+.activity:hover{
+    transform:translateX(5px);
+}
+
+.activity.active{
+    background:#e8def8;
+    border-color:#8d6cc7;
+}
+
+.number{
+    width:34px;
+    height:34px;
+
+    border-radius:50%;
+
+    background:#8d6cc7;
+    color:white;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:12px;
+
+    flex-shrink:0;
+}
+
+.activity strong{
+    display:block;
+    color:#4d3b69;
+}
+
+.activity small{
+    color:#81768d;
+}
+
+/* =========================
+   TIME
+========================= */
+
+.time-box{
+    background:#f6f2fb;
+
+    border:1px dashed #bca9d8;
+
+    border-radius:18px;
+
+    padding:30px;
+
+    margin:30px 0;
+}
+
+.time-input{
+    display:block;
+
+    margin:18px auto 0;
+
+    padding:12px 15px;
+
+    border:1px solid #d6c9e8;
+
+    border-radius:10px;
+
+    font-family:Poppins;
+
+    color:#30283d;
+
+    background:white;
+}
+
+/* =========================
+   CHECKLIST
+========================= */
+
+.checklist{
+    margin:25px 0;
+    text-align:left;
+}
+
+.check{
+    display:flex;
+
+    align-items:center;
+
+    gap:13px;
+
+    padding:15px;
+
+    border-bottom:1px solid #e5dff0;
+
+    transition:.2s;
+}
+
+.check:hover{
+    background:#f8f5fc;
+}
+
+.check input{
+    width:18px;
+    height:18px;
+
+    accent-color:#8d6cc7;
+
+    cursor:pointer;
+}
+
+.check label{
+    cursor:pointer;
+}
+
+.check.done label{
+    text-decoration:line-through;
+    color:#9b91a5;
+}
+
+/* =========================
+   SCRAPBOOK
+========================= */
+
+.scrapbook{
+    display:grid;
+
+    grid-template-columns:1fr 1fr;
+
+    gap:15px;
+
+    margin:25px 0;
+}
+
+.scrap-photo{
+    height:180px;
+
+    padding:8px;
+
+    background:white;
+
+    border:1px solid #ddd2ef;
+
+    box-shadow:0 8px 18px rgba(0,0,0,.12);
+
+    transition:.3s;
+}
+
+.scrap-photo:nth-child(1){
+    transform:rotate(-2deg);
+}
+
+.scrap-photo:nth-child(2){
+    transform:rotate(2deg);
+}
+
+.scrap-photo:hover{
+    transform:rotate(0) scale(1.03);
+}
+
+.scrap-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* =========================
+   FINAL
+========================= */
+
+.final-photo{
+    width:230px;
+    height:230px;
+
+    margin:25px auto;
+
+    padding:8px;
+
+    background:white;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+
+    transform:rotate(-2deg);
+
+    transition:.3s;
+}
+
+.final-photo:hover{
+    transform:rotate(2deg) scale(1.03);
+}
+
+.final-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:600px){
+
+    .card{
+        padding:35px 20px;
+        max-height:88vh;
+    }
+
+    .plan{
+        grid-template-columns:1fr;
+    }
+
+    .photo{
+        width:190px;
+        height:145px;
+    }
+
+    .scrapbook{
+        grid-template-columns:1fr;
+    }
+
+    .scrap-photo{
+        height:150px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     BACKGROUND MUSIC
+========================= -->
+
+<audio id="bgMusic" loop>
+    <source src="music.mp4" type="audio/mp4">
+</audio>
+
+
+<button
+    class="music"
+    id="musicButton"
+    onclick="toggleMusic()">
+    MUSIC
+</button>
+
+
+<!-- =========================
+     PAGE 1
+========================= -->
+
+<section class="page active" id="page1">
+
+    <div class="card">
+
+        <p class="label">
+            AUGUST 15
+        </p>
+
+        <h1>
+            Will you be my date?
+        </h1>
+
+        <p class="subtitle">
+            Let's plan the day.
+        </p>
+
+        <div class="photo">
+
+            <img src="pic1.jpg" alt="Our photo">
+
+        </div>
+
+        <div class="buttons">
+
+            <button
+                class="yes"
+                onclick="startDate()">
+                Yes
+            </button>
+
+            <button
+                class="no"
+                id="noButton"
+                onclick="runAway()">
+                No
+            </button>
+
+        </div>
+
+        <p id="noText"></p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 2
+========================= -->
+
+<section class="page" id="page2">
+
+    <div class="card">
+
+        <p class="label">
+            DATE DETAILS
+        </p>
+
+        <h2>
+            The Plan
+        </h2>
+
+        <div class="plan">
+
+            <div class="plan-item">
+
+                <span>When</span>
+
+                <strong>
+                    August 15
+                </strong>
+
+            </div>
+
+
+            <div class="plan-item">
+
+                <span>Dress Code</span>
+
+                <strong>
+                    Red
+                </strong>
+
+            </div>
+
+
+            <div class="plan-item">
+
+                <span>Where</span>
+
+                <strong>
+                    TriNoma
+                </strong>
+
+            </div>
+
+
+            <div class="plan-item">
+
+                <span>Budget</span>
+
+                <input
+                    class="edit"
+                    type="text"
+                    placeholder="Enter budget">
+
+            </div>
+
+        </div>
+
+        <button
+            class="next"
+            onclick="nextPage()">
+            Continue
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 3
+========================= -->
+
+<section class="page" id="page3">
+
+    <div class="card">
+
+        <p class="label">
+            ACTIVITIES
+        </p>
+
+        <h2>
+            Our Day
+        </h2>
+
+        <p class="subtitle">
+            Tap an activity when it's planned.
+        </p>
+
+
+        <div
+            class="activity"
+            onclick="selectActivity(this)">
+
+            <div class="number">
+                01
+            </div>
+
+            <div>
+
+                <strong>
+                    Watch Cine
+                </strong>
+
+                <small>
+                    Spider-Man: Brand New Day
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="activity"
+            onclick="selectActivity(this)">
+
+            <div class="number">
+                02
+            </div>
+
+            <div>
+
+                <strong>
+                    Picnic
+                </strong>
+
+                <small>
+                    Vertis North
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <div
+            class="activity"
+            onclick="selectActivity(this)">
+
+            <div class="number">
+                03
+            </div>
+
+            <div>
+
+                <strong>
+                    Ukay
+                </strong>
+
+                <small>
+                    Before going home
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <br>
+
+        <button
+            class="next"
+            onclick="nextPage()">
+            Continue
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 4
+========================= -->
+
+<section class="page" id="page4">
+
+    <div class="card">
+
+        <p class="label">
+            CINEMA
+        </p>
+
+        <h2>
+            Time
+        </h2>
+
+        <p class="subtitle">
+            Add the schedule once we have the cinema card.
+        </p>
+
+        <div class="time-box">
+
+            <strong>
+                Spider-Man: Brand New Day
+            </strong>
+
+            <input
+                class="time-input"
+                type="time"
+                id="movieTime">
+
+        </div>
+
+        <button
+            class="next"
+            onclick="nextPage()">
+            Continue
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 5
+========================= -->
+
+<section class="page" id="page5">
+
+    <div class="card">
+
+        <p class="label">
+            MUST BRING
+        </p>
+
+        <h2>
+            Checklist
+        </h2>
+
+        <div class="checklist">
+
+            <div class="check">
+
+                <input
+                    type="checkbox"
+                    id="essential"
+                    onchange="checkItem(this)">
+
+                <label for="essential">
+                    Essentials
+                </label>
+
+            </div>
+
+
+            <div class="check">
+
+                <input
+                    type="checkbox"
+                    id="powerbank"
+                    onchange="checkItem(this)">
+
+                <label for="powerbank">
+                    Powerbank
+                </label>
+
+            </div>
+
+
+            <div class="check">
+
+                <input
+                    type="checkbox"
+                    id="umbrella"
+                    onchange="checkItem(this)">
+
+                <label for="umbrella">
+                    Umbrella
+                </label>
+
+            </div>
+
+
+            <div class="check">
+
+                <input
+                    type="checkbox"
+                    id="makeup"
+                    onchange="checkItem(this)">
+
+                <label for="makeup">
+                    Makeup for retouch
+                </label>
+
+            </div>
+
+
+            <div class="check">
+
+                <input
+                    type="checkbox"
+                    id="mat"
+                    onchange="checkItem(this)">
+
+                <label for="mat">
+                    Picnic mat
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="next"
+            onclick="nextPage()">
+            Checklist Done
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 6
+========================= -->
+
+<section class="page" id="page6">
+
+    <div class="card">
+
+        <p class="label">
+            SCRAPBOOK
+        </p>
+
+        <h2>
+            The Day
+        </h2>
+
+        <div class="scrapbook">
+
+            <div class="scrap-photo">
+
+                <img src="pic2.jpg" alt="Memory photo 1">
+
+            </div>
+
+            <div class="scrap-photo">
+
+                <img src="pic3.jpg" alt="Memory photo 2">
+
+            </div>
+
+        </div>
+
+        <p class="subtitle">
+            TriNoma, Vertis North, and ukay before going home.
+        </p>
+
+        <button
+            class="next"
+            onclick="nextPage()">
+            Finish
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PAGE 7
+========================= -->
+
+<section class="page" id="page7">
+
+    <div class="card">
+
+        <p class="label">
+            AUGUST 15
+        </p>
+
+        <div class="final-photo">
+
+            <img src="pic4.jpg" alt="Final photo">
+
+        </div>
+
+        <h1>
+            Date Plan Complete
+        </h1>
+
+        <p class="subtitle">
+            The plan is ready.
+        </p>
+
+        <button
+            class="next"
+            onclick="restart()">
+            Start Again
+        </button>
+
+    </div>
+
+</section>
+
+
+<script>
+
+/* =========================
+   PAGE SYSTEM
+========================= */
+
+let currentPage = 1;
+
+const pages =
+    document.querySelectorAll(".page");
+
+
+function nextPage(){
+
+    if(currentPage < pages.length){
+
+        pages[currentPage - 1]
+            .classList.remove("active");
+
+        currentPage++;
+
+        pages[currentPage - 1]
+            .classList.add("active");
+
+    }
+
+}
+
+
+/* =========================
+   START DATE
+========================= */
+
+function startDate(){
+
+    const music =
+        document.getElementById("bgMusic");
+
+    music.play().then(() => {
+
+        musicPlaying = true;
+
+        musicButton.classList.add("playing");
+
+        musicButton.innerText = "PAUSE";
+
+    }).catch(() => {});
+
+    nextPage();
+
+}
+
+
+/* =========================
+   NO BUTTON
+========================= */
+
+function runAway(){
+
+    const button =
+        document.getElementById("noButton");
+
+    const text =
+        document.getElementById("noText");
+
+    text.innerText =
+        "Try again.";
+
+    button.style.position = "fixed";
+
+    const maxX =
+        window.innerWidth - button.offsetWidth - 20;
+
+    const maxY =
+        window.innerHeight - button.offsetHeight - 20;
+
+    button.style.left =
+        Math.max(10, Math.random() * maxX) + "px";
+
+    button.style.top =
+        Math.max(10, Math.random() * maxY) + "px";
+
+}
+
+
+/* =========================
+   ACTIVITY SELECT
+========================= */
+
+function selectActivity(activity){
+
+    activity.classList.toggle("active");
+
+}
+
+
+/* =========================
+   CHECKLIST
+========================= */
+
+function checkItem(input){
+
+    const parent =
+        input.closest(".check");
+
+    if(input.checked){
+
+        parent.classList.add("done");
+
+    }else{
+
+        parent.classList.remove("done");
+
+    }
+
+}
+
+
+/* =========================
+   MUSIC
+========================= */
+
+const music =
+    document.getElementById("bgMusic");
+
+const musicButton =
+    document.getElementById("musicButton");
+
+let musicPlaying = false;
+
+
+function toggleMusic(){
+
+    if(musicPlaying){
+
+        music.pause();
+
+        musicPlaying = false;
+
+        musicButton.classList.remove("playing");
+
+        musicButton.innerText =
+            "MUSIC";
+
+    }else{
+
+        music.play().then(() => {
+
+            musicPlaying = true;
+
+            musicButton.classList.add("playing");
+
+            musicButton.innerText =
+                "PAUSE";
+
+        }).catch(() => {});
+
+    }
+
+}
+
+
+/* =========================
+   RESTART
+========================= */
+
+function restart(){
+
+    pages.forEach(page =>
+        page.classList.remove("active")
+    );
+
+    currentPage = 1;
+
+    pages[0].classList.add("active");
+
+    const noButton =
+        document.getElementById("noButton");
+
+    noButton.style.position = "static";
+    noButton.style.left = "";
+    noButton.style.top = "";
+
+    document.getElementById("noText").innerText = "";
+
+}
+
+</script>
+
+</body>
+</html>
